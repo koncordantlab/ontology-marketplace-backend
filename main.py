@@ -120,6 +120,14 @@ async def options_handler(path: str):
     """Handle preflight OPTIONS requests for CORS"""
     return {"message": "OK"}
 
+@app.get("/health")
+async def health_check():
+    from functions.n4j import get_neo4j_driver
+    driver = get_neo4j_driver()
+    async with driver.session() as session:
+        await session.run("RETURN 1")
+    return {"status": "ok"}
+
 @app.get("/test-auth")
 async def test_auth(current_user: dict = Depends(get_current_user)):
     return {

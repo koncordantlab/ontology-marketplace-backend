@@ -76,7 +76,9 @@ def _load_embeddings():
             index = json.load(f)
         acr2row = {e["acronym"]: i for i, e in enumerate(index)}
         return emb, acr2row
-    except Exception:
+    except Exception as e:
+        import logging
+        logging.getLogger(__name__).error(f"Failed to load embeddings: {e}")
         return None, None
 
 
@@ -85,7 +87,9 @@ def _get_embedding_model():
     try:
         from sentence_transformers import SentenceTransformer
         return SentenceTransformer("sentence-transformers/all-MiniLM-L6-v2")
-    except Exception:
+    except Exception as e:
+        import logging
+        logging.getLogger(__name__).error(f"Failed to load embedding model: {e}")
         return None
 
 

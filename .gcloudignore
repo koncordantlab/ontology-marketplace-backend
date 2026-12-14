@@ -1,0 +1,33 @@
+# Gcloud ignore — data/omrank/ is intentionally NOT excluded here so it gets baked into the Docker image
+.git
+.gitignore
+.gcloudignore
+
+# Python
+__pycache__
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache
+.mypy_cache
+
+# Environments
+.venv
+.env
+.env.*
+
+# OS/editor
+.DS_Store
+.vscode
+.idea
+
+# Build artifacts
+build/
+dist/
+*.egg-info/
+
+# Not needed in image
+README.md
+REFERENCES.md
+tests/
+scripts/
